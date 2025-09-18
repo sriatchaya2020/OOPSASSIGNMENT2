@@ -1,0 +1,44 @@
+1.AIM
+    To demonstrate the upcasting and downcasting in java.
+2.ALGORITHM
+	Start
+	Create a parent class Animal with a method sound()
+	Create a child class Dog that extends Animal and overrides sound().
+	Perform upcasting: Assign child class object to a parent class reference. 
+	Perform downcasting: Convert parent reference back to child reference.
+	Call respective methods to show the difference.
+	Display output
+	End
+3.JAVA CODE
+class Animal {
+    void sound() {
+        System.out.println("Animal makes a sound");
+    }
+}
+class Dog extends Animal {
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+
+    void fetch() {
+        System.out.println("Dog is fetching the ball");
+    }
+}
+
+public class CastingDemo {
+    public static void main(String[] args) {
+        // Upcasting: Dog object referred by Animal reference
+        Animal a = new Dog();  
+        a.sound();  // Calls Dog's overridden method
+
+        // Downcasting: Animal reference converted back to Dog
+        Dog d = (Dog) a;  
+        d.sound();   // Still Dog's method
+        d.fetch();   // Child-specific method
+    }
+}
+}4.OUTPUT
+Dog barks
+Dog barks
+Dog is fetching the ball
